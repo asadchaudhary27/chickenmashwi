@@ -376,7 +376,7 @@ p, span, a, button {
     position: relative;
     z-index: 10;
     opacity: 1; /* Always visible by default - never blank or missing! */
-    scroll-margin-top: 50px;
+    scroll-margin-top: 95px;
 }
 
 /* Full Viewport Section Sizes for Our Story & Mashwi Method on Desktop */
@@ -417,13 +417,12 @@ p, span, a, button {
     -webkit-backdrop-filter: blur(8px);
     max-width: 740px;
     width: 100%;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition: box-shadow 0.3s ease;
 }
 .glass-card.wide-card {
-    max-width: 1100px;
+    max-width: 1200px;
 }
 .glass-card:hover {
-    transform: translateY(-4px);
     box-shadow: 0 22px 50px rgba(0, 0, 0, 0.12);
 }
 
@@ -437,9 +436,6 @@ p, span, a, button {
 /* ==========================================================================
    Modern Menu Section, Tabs, Cards & QR Table Banner Styles
    ========================================================================== */
-.glass-card.wide-card {
-    max-width: 1200px;
-}
 
 .menu-header-top {
     display: flex;
@@ -1296,7 +1292,7 @@ p, span, a, button {
     height: 100vh;
     background: rgba(0,0,0,0.5);
     backdrop-filter: blur(5px);
-    z-index: 1000;
+    z-index: 10010;
     opacity: 0;
     visibility: hidden;
     transition: all 0.3s;
@@ -1314,7 +1310,7 @@ p, span, a, button {
     max-width: 400px;
     height: 100vh;
     background: var(--card-white);
-    z-index: 1001;
+    z-index: 10011;
     box-shadow: -10px 0 30px rgba(0,0,0,0.1);
     transition: right 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     display: flex;
@@ -1537,7 +1533,7 @@ p, span, a, button {
     background: rgba(0,0,0,0.6);
     backdrop-filter: blur(5px);
     -webkit-backdrop-filter: blur(5px);
-    z-index: 9999;
+    z-index: 10020;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1649,7 +1645,7 @@ p, span, a, button {
     background: rgba(12, 10, 8, 0.82);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    z-index: 100000;
+    z-index: 10004;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -2235,15 +2231,16 @@ p, span, a, button {
     }
 }
 
-/* Print Media Query for Table QR Card */
+/* Print Media Query for Table QR Card (scoped only when printing QR) */
 @media print {
-    body * {
+    body.printing-qr * {
         visibility: hidden !important;
     }
-    #qr-display-printable, #qr-display-printable * {
+    body.printing-qr #qr-display-printable,
+    body.printing-qr #qr-display-printable * {
         visibility: visible !important;
     }
-    #qr-display-printable {
+    body.printing-qr #qr-display-printable {
         position: fixed !important;
         left: 50% !important;
         top: 50% !important;
@@ -2255,7 +2252,7 @@ p, span, a, button {
         background: #ffffff !important;
         box-shadow: none !important;
     }
-    .qr-direct-link-btn {
+    body.printing-qr .qr-direct-link-btn {
         display: none !important;
     }
 }
@@ -2316,7 +2313,7 @@ p, span, a, button {
 /* Flying Parabolic Item Particle */
 .fly-item-clone {
     position: fixed;
-    z-index: 10005;
+    z-index: 10025;
     pointer-events: none;
     border-radius: 50%;
     width: 48px;
@@ -2372,7 +2369,7 @@ p, span, a, button {
     display: flex;
     align-items: center;
     gap: 12px;
-    z-index: 10002;
+    z-index: 10015;
     transform: translateY(110px) scale(0.92);
     opacity: 0;
     pointer-events: none;

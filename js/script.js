@@ -67,8 +67,38 @@ if (navToggle && navLinks) {
     });
 }
 
-// --- Cart Logic ---
+// --- Cart Logic with LocalStorage Persistence ---
+const CART_STORAGE_KEY = 'chickenMashwiCart';
 let cart = [];
+
+function loadCart() {
+    try {
+        const saved = localStorage.getItem(CART_STORAGE_KEY);
+        if (saved) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed)) cart = parsed;
+        }
+    } catch (e) {
+        cart = [];
+    }
+}
+
+function saveCart() {
+    try {
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+    } catch (e) {
+        // Ignore storage quota / private mode restrictions
+    }
+}
+
+function escapeHtml(str) {
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
 
 const cartBtn = document.getElementById('cart-btn');
 const closeCartBtn = document.getElementById('close-cart');
@@ -78,8 +108,16 @@ const cartItemsContainer = document.getElementById('cart-items');
 const cartTotalElement = document.getElementById('cart-total');
 const cartBadge = document.getElementById('cart-count');
 
+function closeAllModalsExceptCart() {
+    if (typeof closeWelcomeModal === 'function') closeWelcomeModal();
+    if (typeof closeAddonModal === 'function') closeAddonModal();
+    if (typeof closeQrModal === 'function') closeQrModal();
+    if (typeof closeMenuModal === 'function') closeMenuModal();
+}
+
 // Toggle Cart
 function openCart() {
+    closeAllModalsExceptCart();
     if (cartSidebar) cartSidebar.classList.add('active');
     if (cartOverlay) cartOverlay.classList.add('active');
 }
@@ -131,7 +169,7 @@ function flyToCartAnimation(startElement) {
         cartTarget.classList.add('cart-bump');
 
         // Pop cart badge
-        const badge = document.getElementById('cart-badge');
+        const badge = document.getElementById('cart-count');
         if (badge) {
             badge.classList.remove('badge-pop');
             void badge.offsetWidth;
@@ -363,8 +401,8 @@ document.addEventListener('click', (e) => {
     const price = parseFloat(pill.dataset.price);
     if (!name || isNaN(price)) return;
 
-    const itemKey = `addon_${name}`;
-    const existing = cart.find(item => item.id === itemKey);
+    const itemKey = `standard_${name}`;
+    const existing = cart.find(item => item.id === itemKey || (item.name === name && (!item.addons || item.addons.length === 0) && !item.instructions));
     if (existing) {
         existing.quantity += 1;
     } else {
@@ -413,6 +451,10 @@ document.addEventListener('click', (e) => {
     }
     
     updateCartUI();
+    const isFromWelcome = Boolean(btn.closest('#welcome-modal'));
+    if (isFromWelcome && typeof closeWelcomeModal === 'function') {
+        closeWelcomeModal();
+    }
     flyToCartAnimation(btn);
     showCartToast(name, `Added to cart (Rs. ${price.toLocaleString()})`);
     
@@ -467,6 +509,7 @@ window.changeQuantity = function(index, delta) {
 
 // Update Cart UI
 function updateCartUI() {
+    saveCart();
     if (!cartItemsContainer || !cartTotalElement || !cartBadge) return;
     
     cartItemsContainer.innerHTML = '';
@@ -492,18 +535,18 @@ function updateCartUI() {
         // Addons mini tags
         let addonsHtml = '';
         if (item.addons && item.addons.length > 0) {
-            addonsHtml = `<div class="item-addons-tags">${item.addons.map(a => `<span class="addon-tag">+ ${a.name} (+Rs. ${a.price})</span>`).join('')}</div>`;
+            addonsHtml = `<div class="item-addons-tags">${item.addons.map(a => `<span class="addon-tag">+ ${escapeHtml(a.name)} (+Rs. ${a.price})</span>`).join('')}</div>`;
         }
 
         // Special instruction note
         let noteHtml = '';
         if (item.instructions) {
-            noteHtml = `<div class="item-instruction-tag"><i class="ri-information-line"></i> Note: "${item.instructions}"</div>`;
+            noteHtml = `<div class="item-instruction-tag"><i class="ri-information-line"></i> Note: "${escapeHtml(item.instructions)}"</div>`;
         }
 
         itemEl.innerHTML = `
             <div class="item-details">
-                <h4>${item.name}</h4>
+                <h4>${escapeHtml(item.name)}</h4>
                 ${addonsHtml}
                 ${noteHtml}
                 <div class="item-price">Rs. ${item.price.toLocaleString()} x ${item.quantity} = <strong>Rs. ${itemTotal.toLocaleString()}</strong></div>
@@ -521,6 +564,10 @@ function updateCartUI() {
     cartTotalElement.innerText = 'Rs. ' + total.toLocaleString();
     cartBadge.innerText = totalItems;
 }
+
+// Initialize persisted cart on page load
+loadCart();
+updateCartUI();
 
 // --- High-Performance Butter-Smooth Scroll & Section Revealer ---
 const initScrollReveal = () => {
@@ -630,8 +677,11 @@ if (checkoutForm) {
         const encodedMessage = encodeURIComponent(message);
         const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
         
-        // Open WhatsApp
-        window.open(whatsappURL, '_blank');
+        // Open WhatsApp safely (only clear cart if popup wasn't blocked)
+        const waWindow = window.open(whatsappURL, '_blank');
+        if (!waWindow || waWindow.closed || typeof waWindow.closed === 'undefined') {
+            window.location.href = whatsappURL;
+        }
         
         // Clear Cart after sending
         cart = [];
@@ -807,10 +857,15 @@ qrTabBtns.forEach(btn => {
     });
 });
 
-// Print QR Table Card
+// Print QR Table Card (scoped so normal Ctrl+P webpage print stays intact)
 if (printQrBtn) {
     printQrBtn.addEventListener('click', () => {
+        document.body.classList.add('printing-qr');
         window.print();
+        setTimeout(() => document.body.classList.remove('printing-qr'), 1000);
+    });
+    window.addEventListener('afterprint', () => {
+        document.body.classList.remove('printing-qr');
     });
 }
 
@@ -832,7 +887,6 @@ if (qrDirectLink) {
 // --- Welcome Winter Special Promo Popup Modal Controller ---
 const welcomeModal = document.getElementById('welcome-modal');
 const closeWelcomeModalBtn = document.getElementById('close-welcome-modal');
-const welcomeExploreMenuBtn = document.getElementById('welcome-explore-menu-btn');
 
 function openWelcomeModal() {
     if (!welcomeModal) return;
@@ -856,12 +910,6 @@ if (welcomeModal) {
     });
 }
 
-if (welcomeExploreMenuBtn) {
-    welcomeExploreMenuBtn.addEventListener('click', () => {
-        closeWelcomeModal();
-    });
-}
-
 // Trigger welcome modal on initial page load
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', openWelcomeModal);
@@ -869,7 +917,7 @@ if (document.readyState === 'loading') {
     openWelcomeModal();
 }
 
-// Global Escape Key Listener for All Modals
+// Global Escape Key Listener for All Modals & Cart
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
         if (welcomeModal && welcomeModal.classList.contains('active')) {
@@ -886,6 +934,9 @@ document.addEventListener('keydown', (e) => {
         }
         if (typeof closeAddonModal === 'function') {
             closeAddonModal();
+        }
+        if (cartSidebar && cartSidebar.classList.contains('active')) {
+            closeCart();
         }
     }
 });

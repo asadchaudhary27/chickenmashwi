@@ -20,13 +20,14 @@
             <div class="logo">
                 <a href="index.html"><img src="assets/images/Logo.jpeg" alt="Chicken Mashwi Logo"></a>
             </div>
-            <nav class="nav-links">
+            <nav class="nav-links" id="nav-links">
                 <a href="index.html" class="nav-btn">Home</a>
                 <a href="index.html#about" class="nav-btn">Our Story</a>
                 <a href="index.html#ingredients" class="nav-btn">The Method</a>
                 <a href="index.html#menu" class="nav-btn">Menu</a>
                 <a href="index.html#quality" class="nav-btn">Quality</a>
                 <a href="index.html#delivery" class="nav-btn">Delivery</a>
+                <a href="index.html#reviews" class="nav-btn">Reviews</a>
                 <a href="contact.html" class="nav-btn">Contact Us</a>
                 <a href="index.html#menu" class="nav-btn primary-nav-btn">Order Now</a>
             </nav>
@@ -35,7 +36,7 @@
                     <i class="ri-shopping-cart-2-line"></i>
                     <span class="cart-badge" id="cart-count">0</span>
                 </div>
-                <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+                <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
                     <i class="ri-menu-line"></i>
                 </button>
             </div>
@@ -107,7 +108,7 @@
     <div class="cart-sidebar" id="cart-sidebar">
         <div class="cart-header">
             <h2>Your Order 🍟</h2>
-            <button class="close-btn" id="close-cart"><i class="ri-close-line"></i></button>
+            <button type="button" class="close-btn" id="close-cart" aria-label="Close Cart"><i class="ri-close-line"></i></button>
         </div>
         <div class="cart-items" id="cart-items">
             <!-- Items will be injected here via JS -->
@@ -118,13 +119,13 @@
                 <span>Total</span>
                 <span id="cart-total">Rs. 0</span>
             </div>
-            <button class="checkout-btn">Checkout</button>
+            <button type="button" class="checkout-btn">Checkout</button>
         </div>
     </div>
     <!-- WhatsApp Checkout Modal -->
     <div class="checkout-modal-overlay" id="checkout-modal">
         <div class="checkout-modal-content">
-            <button class="close-modal" id="close-modal"><i class="ri-close-line"></i></button>
+            <button type="button" class="close-modal" id="close-modal" aria-label="Close Checkout"><i class="ri-close-line"></i></button>
             <h2>Complete Your Order</h2>
             <p>Enter your details below to send your order directly to our WhatsApp.</p>
             <form id="checkout-form">
@@ -137,8 +138,8 @@
                     <input type="tel" id="order-phone" required placeholder="03XX-XXXXXXX">
                 </div>
                 <div class="input-group">
-                    <label for="order-address">Delivery Address</label>
-                    <textarea id="order-address" required placeholder="Apartment, Street, Area..."></textarea>
+                    <label for="order-address">Table No. (Dine-in) or Delivery Address</label>
+                    <textarea id="order-address" required placeholder="e.g. Table 4 OR Barkat Market / Garden Town, Lahore"></textarea>
                 </div>
                 <div class="input-group">
                     <label for="order-notes">Special Notes (Optional)</label>
