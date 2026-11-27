@@ -1868,34 +1868,37 @@ p, span, a, button {
 
 .reviews-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
-    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+    gap: 1.4rem;
     margin-top: 2rem;
 }
 .review-card {
     background: #ffffff;
-    padding: 1.8rem;
+    padding: 1.5rem;
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-soft);
     border: 1px solid rgba(0,0,0,0.05);
     text-align: left;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-start;
 }
 .review-stars {
-    color: #f59e0b;
-    margin-bottom: 0.8rem;
-    font-size: 1.1rem;
-    display: flex;
-    gap: 4px;
+    color: #fbbc04;
+    margin-bottom: 0;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    line-height: 1;
+    flex-shrink: 0;
 }
 .review-card p {
-    font-size: 0.95rem;
-    font-style: italic;
-    color: #444;
-    line-height: 1.5;
-    margin-bottom: 1rem;
+    font-size: 0.94rem;
+    font-style: normal;
+    color: #2d2d2d;
+    line-height: 1.62;
+    margin: 0 0 1.2rem 0;
     flex: 1;
 }
 .review-author {
@@ -2935,12 +2938,13 @@ p, span, a, button {
 .google-review-card {
     background: #ffffff;
     border-radius: 18px;
-    padding: 1.4rem;
+    padding: 1.45rem;
     border: 1.5px solid #f0ebe0;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-start;
+    align-items: stretch;
     text-align: left;
     transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     position: relative;
@@ -2964,9 +2968,12 @@ p, span, a, button {
 
 .review-header {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 12px;
-    margin-bottom: 0.9rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid #f4efe6;
+    width: 100%;
     position: relative;
 }
 
@@ -2976,27 +2983,34 @@ p, span, a, button {
     border-radius: 50%;
     color: #ffffff;
     font-weight: 800;
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+    margin-top: 2px;
     box-shadow: 0 3px 8px rgba(0,0,0,0.15);
 }
 
 .reviewer-meta {
     flex: 1;
     min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
 }
 
 .reviewer-name {
-    font-size: 0.95rem;
+    font-size: 0.98rem;
     font-weight: 800;
     color: #111;
+    line-height: 1.25;
     display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    width: 100%;
 }
 
 .verified-badge {
@@ -3004,11 +3018,12 @@ p, span, a, button {
     color: #0f766e;
     font-weight: 700;
     background: #ccfbf1;
-    padding: 1px 7px;
+    padding: 2px 8px;
     border-radius: 12px;
     display: inline-flex;
     align-items: center;
     gap: 3px;
+    line-height: 1.2;
 }
 
 .review-date-stars {
@@ -3016,44 +3031,61 @@ p, span, a, button {
     align-items: center;
     gap: 8px;
     margin-top: 2px;
+    flex-wrap: nowrap;
+    line-height: 1;
+}
+
+.google-review-card .review-stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    margin-bottom: 0;
 }
 
 .review-stars i {
     color: #fbbc04;
     font-size: 0.9rem;
+    line-height: 1;
 }
 
 .review-time {
     font-size: 0.76rem;
-    color: #888;
+    color: #6b7280;
+    white-space: nowrap;
+    line-height: 1;
 }
 
 .google-icon-badge {
-    font-size: 1.4rem;
+    font-size: 1.35rem;
     color: #4285f4;
     margin-left: auto;
+    flex-shrink: 0;
+    line-height: 1;
+    padding-top: 2px;
 }
 
-.review-text {
-    font-size: 0.92rem;
-    color: #333;
-    line-height: 1.55;
-    margin-bottom: 1rem;
+.review-card .review-text {
+    font-size: 0.93rem;
+    color: #2d2d2d;
+    line-height: 1.62;
+    margin: 0 0 1.2rem 0;
     font-style: normal;
     flex: 1;
 }
 
 .review-tag {
+    margin-top: auto;
     font-size: 0.76rem;
     font-weight: 700;
     color: var(--primary-color);
     background: #fff4ea;
-    padding: 4px 10px;
+    padding: 5px 11px;
     border-radius: 20px;
     display: inline-flex;
     align-items: center;
     gap: 5px;
     width: fit-content;
+    max-width: 100%;
 }
 
 /* ==========================================================================
