@@ -13,15 +13,16 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/jpeg" href="assets/images/Logo.jpeg">
     
-    <!-- Speed: Font Preconnects -->
+    <!-- Speed: Font & CDN Preconnects -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     
     <!-- Preload Hero LCP Assets for Instant Loading -->
     <link rel="preload" as="image" href="assets/images/Hero.jpg" fetchpriority="high">
     <link rel="preload" as="image" href="assets/images/chicken_holding_board.png" fetchpriority="high">
     
-    <link rel="stylesheet" href="css/style.css?v=2">
+    <link rel="stylesheet" href="css/style.css?v=5">
     <!-- Google Fonts for Modern Aesthetic -->
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
@@ -46,6 +47,9 @@
                 <a href="#menu" class="nav-btn primary-nav-btn">Order Now</a>
             </nav>
             <div class="nav-actions">
+                <button type="button" class="nav-qr-btn open-qr-modal-btn" title="Scan Table QR Code" aria-label="Open Table QR Codes">
+                    <i class="ri-qr-code-line"></i>
+                </button>
                 <div class="cart-icon" id="cart-btn" title="View Cart">
                     <i class="ri-shopping-cart-2-line"></i>
                     <span class="cart-badge" id="cart-count">0</span>
@@ -96,7 +100,7 @@
                     <div class="feature-box">
                         <i class="ri-map-pin-2-fill"></i>
                         <h4>Barkat Market Pride</h4>
-                        <p>Located in Garden Town, Lahore—serving families and foodies hot rotisserie feasts with warm Arabic hospitality.</p>
+                        <p>Located in Garden Town, Lahore, serving families and foodies hot rotisserie feasts with warm Arabic hospitality.</p>
                     </div>
                 </div>
 
@@ -118,14 +122,14 @@
 
                 <div class="features-grid">
                     <div class="feature-box">
-                        <i class="ri-bowl-line"></i>
+                        <i class="ri-restaurant-line"></i>
                         <h4>1. Overnight Marination</h4>
                         <p>Whole fresh chicken rested 12+ hours with crushed garlic, yogurt, and authentic Arabian spices to tenderize every fiber.</p>
                     </div>
                     <div class="feature-box">
                         <i class="ri-temp-hot-line"></i>
                         <h4>2. Slow Flame Roasting</h4>
-                        <p>Turned gently over steady low flame. No burning, no hurry—letting the chicken baste in its natural juices until golden.</p>
+                        <p>Turned gently over steady low flame. No burning, no hurry, letting the chicken baste in its natural juices until golden.</p>
                     </div>
                     <div class="feature-box">
                         <i class="ri-restaurant-2-fill"></i>
@@ -143,7 +147,7 @@
 
         <!-- Section 2: The Complete Menu - Yellow (1) -->
         <section id="menu" class="content-section scroll-reveal" style="background-image: url('assets/images/section-yellow-2.jpg'); padding-bottom: 6rem;">
-            <div class="glass-card wide-card text-center" style="margin: 4rem 0; position: relative;">
+            <div class="glass-card wide-card text-center" style="margin: 5rem 0 3rem; position: relative;">
                 <img src="assets/images/chicken_peeking_menu.png" class="mascot top-center-mascot" alt="Peeking Chicken" loading="lazy" decoding="async">
                 <img src="assets/images/chicken_pickup_food.png" class="mascot bottom-right-mascot" style="width: 200px; bottom: -80px; right: -50px;" alt="Pickup Food Chicken" loading="lazy" decoding="async">
                 
@@ -163,12 +167,12 @@
                 <!-- Category Navigation Tabs (Standard Culinary Sequence: Soup -> Salad -> Appetiser -> Main Course -> Beverages) -->
                 <div class="menu-tabs">
                     <button type="button" class="menu-tab-btn active" data-category="all"><i class="ri-restaurant-line"></i> All Items</button>
-                    <button type="button" class="menu-tab-btn" data-category="winter-soups"><i class="ri-temp-hot-line" style="color: #ff5722;"></i> Soups ❄️</button>
+                    <button type="button" class="menu-tab-btn" data-category="winter-soups"><i class="ri-temp-hot-line" style="color: #ff5722;"></i> Soups</button>
                     <button type="button" class="menu-tab-btn" data-category="salads"><i class="ri-leaf-line"></i> Salads</button>
                     <button type="button" class="menu-tab-btn" data-category="appetisers"><i class="ri-apps-2-line"></i> Appetisers</button>
                     <button type="button" class="menu-tab-btn" data-category="chicken-mashwi"><i class="ri-fire-line"></i> Chicken Mashwi</button>
                     <button type="button" class="menu-tab-btn" data-category="wraps-plates"><i class="ri-goblet-line"></i> Plates & Wraps</button>
-                    <button type="button" class="menu-tab-btn" data-category="noodles"><i class="ri-bowl-line"></i> Mashwi Noodles</button>
+                    <button type="button" class="menu-tab-btn" data-category="noodles"><i class="ri-restaurant-2-line"></i> Mashwi Noodles</button>
                     <button type="button" class="menu-tab-btn" data-category="beverages"><i class="ri-cup-line"></i> Beverages</button>
                 </div>
                 
@@ -177,9 +181,9 @@
                     <div class="category-header" style="background: linear-gradient(135deg, rgba(255, 71, 0, 0.08) 0%, rgba(255, 140, 0, 0.12) 100%); padding: 1.4rem; border-radius: 20px; border: 2px dashed #ff7700; margin-bottom: 2rem;">
                         <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
                             <h3 class="category-title" style="color: #d9480f; margin: 0; display: flex; align-items: center; gap: 8px;">
-                                <i class="ri-fire-fill"></i> Hot Soups & Broth ❄️🍲
+                                <i class="ri-fire-fill"></i> Hot Soups & Broth
                             </h3>
-                            <span style="background: #d9480f; color: #fff; font-size: 0.8rem; font-weight: 800; padding: 5px 14px; border-radius: 50px; text-transform: uppercase; letter-spacing: 0.5px;">Winter Special ❄️</span>
+                            <span style="background: #d9480f; color: #fff; font-size: 0.8rem; font-weight: 800; padding: 5px 14px; border-radius: 50px; text-transform: uppercase; letter-spacing: 0.5px;">Winter Special</span>
                         </div>
                         <p class="category-subtitle" style="margin-top: 8px; font-size: 0.95rem; color: #555;">Savor the rich, smoky goodness of Mashwi chicken and noodles in our hearty signature broth!</p>
                     </div>
@@ -188,7 +192,7 @@
                         <div class="menu-grid-card" style="max-width: 440px; width: 100%;">
                             <div class="card-img-wrapper" style="position: relative; overflow: hidden; height: 260px;">
                                 <span class="item-badge bestseller" style="background: #d9480f;"><i class="ri-fire-line"></i> Winter Bestseller • Special</span>
-                                <img src="assets/images/menu/mashwi_noodles_soup_dish.jpg?v=6" alt="Mashwi Noodles Soup" class="menu-item-img" loading="lazy" decoding="async">
+                                <img src="assets/images/menu/mashwi_noodles_soup_dish.jpg?v=7" alt="Mashwi Noodles Soup" class="menu-item-img" loading="lazy" decoding="async">
                             </div>
                             <div class="card-body">
                                 <h4>Mashwi Noodles Soup</h4>
@@ -202,7 +206,7 @@
                             <div class="price-row justify-center">
                                 <span class="price">Rs. 250</span>
                                 <div class="card-action-btns">
-                                    <button type="button" class="customize-btn" data-name="Mashwi Noodles Soup" data-price="250" data-img="assets/images/menu/mashwi_noodles_soup_dish.jpg?v=6" data-desc="Savor the rich, smoky goodness of Mashwi chicken and noodles in our hearty signature broth!"><i class="ri-equalizer-line"></i> Add-ons</button>
+                                    <button type="button" class="customize-btn" data-name="Mashwi Noodles Soup" data-price="250" data-img="assets/images/menu/mashwi_noodles_soup_dish.jpg?v=7" data-desc="Savor the rich, smoky goodness of Mashwi chicken and noodles in our hearty signature broth!"><i class="ri-equalizer-line"></i> Add-ons</button>
                                     <button type="button" class="add-to-cart-btn" data-name="Mashwi Noodles Soup" data-price="250"><i class="ri-add-line"></i> Add</button>
                                 </div>
                             </div>
@@ -330,7 +334,7 @@
                         <!-- Plain Rice (Aromatic Arabic Rice) -->
                         <div class="menu-grid-card">
                             <div class="card-img-wrapper">
-                                <span class="item-badge"><i class="ri-bowl-line"></i> Side Dish</span>
+                                <span class="item-badge"><i class="ri-restaurant-line"></i> Side Dish</span>
                                 <img src="assets/images/menu/chicken_mashwi_plain_rice.jpg" alt="Plain Rice" class="menu-item-img" loading="lazy" decoding="async">
                             </div>
                             <div class="card-body">
@@ -554,7 +558,7 @@
                 <!-- Category 3: Mashwi Noodles -->
                 <div class="menu-category-section" data-category="noodles">
                     <div class="category-header">
-                        <h3 class="category-title"><i class="ri-bowl-fill"></i> Mashwi Noodles</h3>
+                        <h3 class="category-title"><i class="ri-restaurant-2-fill"></i> Mashwi Noodles</h3>
                         <p class="category-subtitle">Wok stir-fried noodles cooked to perfection with vegetables and customizable add-ons.</p>
                     </div>
                     <div class="menu-grid">
@@ -562,7 +566,7 @@
                         <div class="menu-grid-card">
                             <div class="card-img-wrapper">
                                 <span class="item-badge"><i class="ri-leaf-line"></i> Veggie Special</span>
-                                <img src="assets/images/menu/chicken_mashwi_stir_fry_noodles.jpg?v=3" alt="Stir-Fry Noodles" class="menu-item-img" loading="lazy" decoding="async">
+                                <img src="assets/images/menu/chicken_mashwi_veggie_noodles.jpg?v=4" alt="Stir-Fry Noodles with Veggie" class="menu-item-img" loading="lazy" decoding="async">
                             </div>
                             <div class="card-body">
                                 <h4>Stir-Fry Noodles (with Veggie)</h4>
@@ -575,7 +579,7 @@
                             <div class="price-row justify-center">
                                 <span class="price">Rs. 350</span>
                                 <div class="card-action-btns">
-                                    <button type="button" class="customize-btn" data-name="Stir-Fry Noodles (Veggie)" data-price="350" data-img="assets/images/menu/chicken_mashwi_stir_fry_noodles.jpg?v=3" data-desc="Delicious stir-fried noodles tossed with fresh crisp veggies and aromatic seasoning."><i class="ri-equalizer-line"></i> Add-ons</button>
+                                    <button type="button" class="customize-btn" data-name="Stir-Fry Noodles (Veggie)" data-price="350" data-img="assets/images/menu/chicken_mashwi_veggie_noodles.jpg?v=4" data-desc="Delicious stir-fried noodles tossed with fresh crisp veggies and aromatic seasoning."><i class="ri-equalizer-line"></i> Add-ons</button>
                                     <button type="button" class="add-to-cart-btn" data-name="Stir-Fry Noodles (Veggie)" data-price="350"><i class="ri-add-line"></i> Add</button>
                                 </div>
                             </div>
@@ -585,7 +589,7 @@
                         <div class="menu-grid-card">
                             <div class="card-img-wrapper">
                                 <span class="item-badge"><i class="ri-copper-diamond-line"></i> With Egg</span>
-                                <img src="assets/images/menu/chicken_mashwi_stir_fry_noodles.jpg?v=3" alt="Stir-Fry Noodles with Egg" class="menu-item-img" loading="lazy" decoding="async">
+                                <img src="assets/images/menu/chicken_mashwi_egg_noodles.jpg?v=4" alt="Stir-Fry Noodles with Egg" class="menu-item-img" loading="lazy" decoding="async">
                             </div>
                             <div class="card-body">
                                 <h4>Stir-Fry Noodles with Egg</h4>
@@ -598,7 +602,7 @@
                             <div class="price-row justify-center">
                                 <span class="price">Rs. 430</span>
                                 <div class="card-action-btns">
-                                    <button type="button" class="customize-btn" data-name="Stir-Fry Noodles with Egg" data-price="430" data-img="assets/images/menu/chicken_mashwi_stir_fry_noodles.jpg?v=3" data-desc="Stir-fried noodles with fresh veggies plus fried egg add-on (Rs. 350 + Rs. 80)."><i class="ri-equalizer-line"></i> Add-ons</button>
+                                    <button type="button" class="customize-btn" data-name="Stir-Fry Noodles with Egg" data-price="430" data-img="assets/images/menu/chicken_mashwi_egg_noodles.jpg?v=4" data-desc="Stir-fried noodles with fresh veggies plus fried egg add-on (Rs. 350 + Rs. 80)."><i class="ri-equalizer-line"></i> Add-ons</button>
                                     <button type="button" class="add-to-cart-btn" data-name="Stir-Fry Noodles with Egg" data-price="430"><i class="ri-add-line"></i> Add</button>
                                 </div>
                             </div>
@@ -608,7 +612,7 @@
                         <div class="menu-grid-card">
                             <div class="card-img-wrapper">
                                 <span class="item-badge bestseller"><i class="ri-restaurant-2-line"></i> With Chicken</span>
-                                <img src="assets/images/menu/chicken_mashwi_stir_fry_noodles.jpg?v=3" alt="Stir-Fry Noodles with Chicken" class="menu-item-img" loading="lazy" decoding="async">
+                                <img src="assets/images/menu/chicken_mashwi_stir_fry_noodles.jpg?v=4" alt="Stir-Fry Noodles with Chicken" class="menu-item-img" loading="lazy" decoding="async">
                             </div>
                             <div class="card-body">
                                 <h4>Stir-Fry Noodles with Chicken</h4>
@@ -621,7 +625,7 @@
                             <div class="price-row justify-center">
                                 <span class="price">Rs. 550</span>
                                 <div class="card-action-btns">
-                                    <button type="button" class="customize-btn" data-name="Stir-Fry Noodles with Chicken" data-price="550" data-img="assets/images/menu/chicken_mashwi_stir_fry_noodles.jpg?v=3" data-desc="Stir-fried noodles with fresh vegetables loaded with juicy slow flame chicken cuts (Rs. 350 + Rs. 200)."><i class="ri-equalizer-line"></i> Add-ons</button>
+                                    <button type="button" class="customize-btn" data-name="Stir-Fry Noodles with Chicken" data-price="550" data-img="assets/images/menu/chicken_mashwi_stir_fry_noodles.jpg?v=4" data-desc="Stir-fried noodles with fresh vegetables loaded with juicy slow flame chicken cuts (Rs. 350 + Rs. 200)."><i class="ri-equalizer-line"></i> Add-ons</button>
                                     <button type="button" class="add-to-cart-btn" data-name="Stir-Fry Noodles with Chicken" data-price="550"><i class="ri-add-line"></i> Add</button>
                                 </div>
                             </div>
@@ -660,7 +664,7 @@
                         <div class="menu-grid-card">
                             <div class="card-img-wrapper">
                                 <span class="item-badge"><i class="ri-drop-line"></i> 500 ml Bottle</span>
-                                <img src="assets/images/menu/chicken_mashwi_soft_drink_500ml.jpg" alt="Cola / Sprite 500ml Bottle" class="menu-item-img" loading="lazy" decoding="async">
+                                <img src="assets/images/menu/chicken_mashwi_soft_drink_500ml.jpg?v=4" alt="Cola / Sprite 500ml Bottle" class="menu-item-img" loading="lazy" decoding="async">
                             </div>
                             <div class="card-body">
                                 <h4>Cola / Sprite (500 ml)</h4>
@@ -768,7 +772,7 @@
                 <img src="assets/images/chicken_sneaking_food.png" class="mascot bottom-left-mascot" alt="Sneaking Chicken" loading="lazy" decoding="async">
                 <h2 class="section-title">The Mashwi Secret</h2>
                 <h3>Fresh Daily • Honest Flavors • Zero Shortcuts</h3>
-                <p>No heavy commercial grease, no synthetic colors—just honest, slow flame Arabian food made fresh daily for you and your family.</p>
+                <p>No heavy commercial grease, no synthetic colors, just honest slow flame Arabian food made fresh daily for you and your family.</p>
                 
                 <div class="features-grid">
                     <div class="feature-box">
@@ -826,7 +830,7 @@
                     </a>
                 </div>
 
-                <div class="reviews-grid">
+                <div class="reviews-grid reviews-collapsed" id="reviews-grid">
                     <!-- Review 1 -->
                     <div class="review-card google-review-card">
                         <div class="review-header">
@@ -1056,6 +1060,10 @@
                     </div>
                 </div>
 
+                <div class="reviews-toggle-wrap">
+                    <button type="button" class="btn-secondary" id="toggle-reviews-btn"><i class="ri-arrow-down-s-line"></i> Show All 12 Reviews</button>
+                </div>
+
                 <div style="margin-top: 2.5rem; display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
                     <a href="https://maps.google.com/?cid=7872371147936234528" target="_blank" class="btn-primary" style="background: #4285F4; border-color: #4285F4; box-shadow: 0 6px 20px rgba(66, 133, 244, 0.35);"><i class="ri-google-fill"></i> Leave a Google Review (5★)</a>
                     <button type="button" class="btn-secondary open-qr-modal-btn" data-qr-target="review"><i class="ri-qr-code-line"></i> Show Review QR</button>
@@ -1114,7 +1122,7 @@
     <div class="cart-overlay" id="cart-overlay"></div>
     <div class="cart-sidebar" id="cart-sidebar">
         <div class="cart-header">
-            <h2>Your Order 🍟</h2>
+            <h2>Your Order</h2>
             <button class="close-btn" id="close-cart"><i class="ri-close-line"></i></button>
         </div>
         <div class="cart-items" id="cart-items">
@@ -1151,7 +1159,7 @@
             <form id="checkout-form">
                 <div class="input-group">
                     <label for="order-name">Full Name</label>
-                    <input type="text" id="order-name" required placeholder="John Doe">
+                    <input type="text" id="order-name" required placeholder="e.g. Ali Khan">
                 </div>
                 <div class="input-group">
                     <label for="order-phone">Phone Number</label>
@@ -1303,19 +1311,19 @@
         <div class="welcome-modal-card">
             <button type="button" class="welcome-modal-close-btn" id="close-welcome-modal" aria-label="Close Announcement">&times;</button>
             
-            <div class="welcome-modal-banner" style="height: 240px; background: #201e1b; display: flex; align-items: center; justify-content: center; overflow: hidden;">
-                <span class="welcome-badge-pill"><i class="ri-fire-fill"></i> Winter Special • Rs. 250 ❄️</span>
-                <img src="assets/images/menu/mashwi_noodles_soup_dish.jpg?v=6" alt="Mashwi Noodles Soup" class="welcome-modal-hero-img" style="width: 100%; height: 100%; object-fit: cover;" loading="eager" decoding="async">
+            <div class="welcome-modal-banner" style="height: 230px; background: #201e1b; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+                <span class="welcome-badge-pill"><i class="ri-fire-fill"></i> Winter Special • Rs. 250</span>
+                <img src="assets/images/menu/mashwi_noodles_soup_dish.jpg?v=7" alt="Mashwi Noodles Soup" class="welcome-modal-hero-img" style="width: 100%; height: 100%; object-fit: cover;" loading="eager" decoding="async">
             </div>
 
             <div class="welcome-modal-body">
-                <h3 id="welcome-modal-title">Mashwi Noodles Soup • Rs. 250 🍲</h3>
+                <h3 id="welcome-modal-title">Mashwi Noodles Soup • Rs. 250</h3>
                 <p>Savor the rich, smoky goodness of signature Mashwi broth and tender noodles in our hearty winter soup! Barkat Market mein visit karein ya foran WhatsApp par order karein.</p>
                 
                 <div class="welcome-modal-features">
                     <div class="welcome-feat-chip"><i class="ri-temp-hot-line"></i> Signature Broth</div>
                     <div class="welcome-feat-chip"><i class="ri-fire-line"></i> Smoky Spices</div>
-                    <div class="welcome-feat-chip"><i class="ri-bowl-line"></i> Tender Noodles</div>
+                    <div class="welcome-feat-chip"><i class="ri-restaurant-2-line"></i> Tender Noodles</div>
                 </div>
 
                 <div class="welcome-modal-actions">
@@ -1326,12 +1334,7 @@
         </div>
     </div>
 
-    <!-- Floating Table QR Badge -->
-    <button type="button" class="floating-qr-badge open-qr-modal-btn" title="Scan Table QR Code">
-        <i class="ri-qr-code-line"></i> <span>Table QR</span>
-    </button>
-
     <!-- Scripts -->
-    <script src="js/script.js"></script>
+    <script src="js/script.js?v=5"></script>
 </body>
 </html>

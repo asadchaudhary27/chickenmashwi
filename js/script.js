@@ -65,6 +65,18 @@ if (navToggle && navLinks) {
             closeNav();
         }
     });
+
+    // Auto-close mobile nav drawer on scroll to avoid menu content overlap
+    let lastScrollClose = 0;
+    window.addEventListener('scroll', () => {
+        if (navLinks.classList.contains('nav-active')) {
+            const now = Date.now();
+            if (now - lastScrollClose > 80) {
+                closeNav();
+                lastScrollClose = now;
+            }
+        }
+    }, { passive: true });
 }
 
 // --- Cart Logic with LocalStorage Persistence ---
@@ -135,6 +147,10 @@ if (cartOverlay) cartOverlay.addEventListener('click', closeCart);
 function flyToCartAnimation(startElement) {
     const cartTarget = document.querySelector('.floating-cart-btn') || document.getElementById('cart-btn');
     if (!startElement || !cartTarget) return;
+
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+    }
 
     const startRect = startElement.getBoundingClientRect();
     const targetRect = cartTarget.getBoundingClientRect();
@@ -282,7 +298,10 @@ function openAddonModal(name, basePrice, img, desc) {
     }
 
     updateModalTotal();
-    if (modal) modal.classList.add('active');
+    if (modal) {
+        modal.classList.add('active');
+        modal.setAttribute('aria-hidden', 'false');
+    }
 }
 
 function updateModalTotal() {
@@ -330,7 +349,10 @@ if (addonQtyPlus) {
 const closeAddonModalBtn = document.getElementById('close-addon-modal');
 const addonModalOverlay = document.getElementById('addon-modal');
 function closeAddonModal() {
-    if (addonModalOverlay) addonModalOverlay.classList.remove('active');
+    if (addonModalOverlay) {
+        addonModalOverlay.classList.remove('active');
+        addonModalOverlay.setAttribute('aria-hidden', 'true');
+    }
 }
 if (closeAddonModalBtn) closeAddonModalBtn.addEventListener('click', closeAddonModal);
 if (addonModalOverlay) {
@@ -893,11 +915,15 @@ function openWelcomeModal() {
     // Show modal automatically after 1.2s delay for seamless entrance
     setTimeout(() => {
         welcomeModal.classList.add('active');
+        welcomeModal.setAttribute('aria-hidden', 'false');
     }, 1200);
 }
 
 function closeWelcomeModal() {
-    if (welcomeModal) welcomeModal.classList.remove('active');
+    if (welcomeModal) {
+        welcomeModal.classList.remove('active');
+        welcomeModal.setAttribute('aria-hidden', 'true');
+    }
 }
 
 if (closeWelcomeModalBtn) {
@@ -915,6 +941,18 @@ if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', openWelcomeModal);
 } else {
     openWelcomeModal();
+}
+
+// --- Reviews Progressive Disclosure Toggle (6 initial -> 12 all) ---
+const reviewsGrid = document.getElementById('reviews-grid');
+const toggleReviewsBtn = document.getElementById('toggle-reviews-btn');
+if (reviewsGrid && toggleReviewsBtn) {
+    toggleReviewsBtn.addEventListener('click', () => {
+        const isCollapsed = reviewsGrid.classList.toggle('reviews-collapsed');
+        toggleReviewsBtn.innerHTML = isCollapsed
+            ? '<i class="ri-arrow-down-s-line"></i> Show All 12 Reviews'
+            : '<i class="ri-arrow-up-s-line"></i> Show Fewer Reviews';
+    });
 }
 
 // Global Escape Key Listener for All Modals & Cart
